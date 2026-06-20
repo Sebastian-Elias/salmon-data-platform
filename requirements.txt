@@ -2,6 +2,6 @@ pandas
 requests
 SQLAlchemy
 python-dotenv
-psycopg
+psycopg[binary]
 streamlit
 plotly
