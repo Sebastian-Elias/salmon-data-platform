@@ -92,7 +92,29 @@ st.markdown(
       margin-bottom: 0.35rem;
   }}
 
+  .flag-norway {{
+      position: relative;
+      display: inline-block;
+      flex: 0 0 auto;
+      width: 2.05rem;
+      height: 2.05rem;
+      overflow: hidden;
+      border-radius: 999px;
+      background:
+        linear-gradient(90deg, transparent 0 27%, #fff 27% 39%,
+          #00205b 39% 50%, #fff 50% 62%, transparent 62%),
+        linear-gradient(180deg, transparent 0 35%, #fff 35% 47%,
+          #00205b 47% 58%, #fff 58% 70%, transparent 70%),
+        #ba0c2f;
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.2),
+        0 8px 18px rgba(0, 0, 0, 0.24);
+  }}
+
   .hero-title {{
+      display: flex;
+      align-items: center;
+      gap: 0.72rem;
       color: {THEME["text"]};
       font-size: clamp(1.6rem, 2.5vw, 2.45rem);
       font-weight: 800;
@@ -130,6 +152,13 @@ st.markdown(
       font-size: 1rem;
       font-weight: 700;
       margin-top: 0.18rem;
+  }}
+
+  .meta-note {{
+      color: {THEME["subtle"]};
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-top: 0.12rem;
   }}
 
   .badge-row {{
@@ -312,6 +341,11 @@ st.markdown(
       .hero-meta {{
           min-width: unset;
       }}
+
+      .flag-norway {{
+          width: 1.7rem;
+          height: 1.7rem;
+      }}
   }}
 </style>
 """,
@@ -426,32 +460,40 @@ year = latest["week_start"].year
 avg_year = df[df["week_start"].dt.year == year]["price_clp"].mean()
 min_year = df[df["week_start"].dt.year == year]["price_clp"].min()
 max_year = df[df["week_start"].dt.year == year]["price_clp"].max()
+first_week = df.iloc[0]["week_start"].strftime("%d-%m-%Y")
 last_week = latest["week_start"].strftime("%d-%m-%Y")
 
 st.markdown(
     f"""
 <section class="dashboard-hero">
   <div>
-    <div class="hero-kicker">Market intelligence</div>
-    <h1 class="hero-title">Salmon Data Platform</h1>
+    <div class="hero-kicker">Inteligencia de mercado</div>
+    <h1 class="hero-title">
+      <span class="flag-norway"></span>
+      Precio del salmón noruego en CLP
+    </h1>
     <div class="hero-copy">
-      Seguimiento semanal del precio de exportacion de salmon atlantico fresco
-      desde Noruega, expresado en pesos chilenos mediante conversion
+      Seguimiento semanal del precio de exportación de salmón atlántico fresco
+      desde Noruega, expresado en pesos chilenos mediante conversión
       NOK a USD y USD a CLP.
     </div>
     <div class="badge-row">
-      <span class="badge primary">Salmon Atlantico</span>
+      <span class="badge primary">Salmón Atlántico</span>
       <span class="badge primary">Fresco refrigerado</span>
       <span class="badge">Exportaciones Noruegas</span>
       <span class="badge">NOK / USD / CLP</span>
     </div>
   </div>
   <aside class="hero-meta">
-    <div class="meta-label">Ultima semana</div>
+    <div class="meta-label">Última semana</div>
     <div class="meta-value">{last_week}</div>
     <div style="height:0.75rem"></div>
-    <div class="meta-label">Registros</div>
-    <div class="meta-value">{format_num(len(df))} semanas</div>
+    <div class="meta-label">Datos analizados</div>
+    <div class="meta-value">{format_num(len(df))} observaciones</div>
+    <div class="meta-note">Semanas con precio CLP/kg</div>
+    <div style="height:0.75rem"></div>
+    <div class="meta-label">Periodo cubierto</div>
+    <div class="meta-value">{first_week} a {last_week}</div>
   </aside>
 </section>
 """,
@@ -474,7 +516,7 @@ k2.markdown(
         "Precio NOK/kg",
         f'{latest["price_nok"]:.2f} NOK',
         pct_change(latest["price_nok"], prev["price_nok"]),
-        "Precio base de exportacion",
+        "Precio base de exportación",
         THEME["blue"],
     ),
     unsafe_allow_html=True,
@@ -506,8 +548,8 @@ st.markdown(
     f"""
 <div class="control-panel">
   <div>
-    <div class="panel-title">Periodo de analisis</div>
-    <div class="panel-subtitle">Filtra la serie historica usada en los graficos.</div>
+    <div class="panel-title">Periodo de análisis</div>
+    <div class="panel-subtitle">Filtra la serie histórica usada en los gráficos.</div>
   </div>
   <div class="panel-subtitle">Desde {years[0]} hasta {years[-1]}</div>
 </div>
@@ -516,7 +558,7 @@ st.markdown(
 )
 
 year_range = st.select_slider(
-    "Rango de anios",
+    "Rango de años",
     options=years,
     value=(years[0], years[-1]),
 )
@@ -529,7 +571,7 @@ df_f = df[
 c_left, c_right = st.columns([3, 2])
 
 with c_left:
-    section_title("Precio historico CLP/kg", "salmon atlantico fresco")
+    section_title("Precio histórico CLP/kg", "salmón atlántico fresco")
     fig_line = px.line(
         df_f,
         x="week_start",
@@ -552,26 +594,26 @@ with c_right:
         .mean()
         .round(0)
         .reset_index()
-        .rename(columns={"week_start": "anio", "price_clp": "avg"})
+        .rename(columns={"week_start": "año", "price_clp": "avg"})
     )
     fig_bar = px.bar(
         df_annual,
-        x="anio",
+        x="año",
         y="avg",
-        labels={"anio": "", "avg": "CLP/kg"},
+        labels={"año": "", "avg": "CLP/kg"},
         template="plotly_dark",
         color="avg",
         color_continuous_scale=[THEME["surface_3"], THEME["amber"]],
     )
     fig_bar.update_traces(
         marker_line_width=0,
-        hovertemplate="Anio %{x}<br>Promedio: %{y:,.0f}<extra></extra>",
+        hovertemplate="Año %{x}<br>Promedio: %{y:,.0f}<extra></extra>",
     )
     fig_bar.update_layout(coloraxis_showscale=False)
     fig_bar.update_yaxes(tickprefix="$", separatethousands=True)
     st.plotly_chart(chart_layout(fig_bar, 365), use_container_width=True)
 
-section_title("Ultimas 10 semanas", "precios y tipos de cambio")
+section_title("Últimas 10 semanas", "precios y tipos de cambio")
 df_t = df.tail(10).sort_values("week_start", ascending=False).copy()
 df_t["Semana"] = df_t["week_start"].dt.strftime("%Y-%m-%d")
 df_t["NOK/kg"] = df_t["price_nok"].apply(lambda value: f"{value:.2f}")

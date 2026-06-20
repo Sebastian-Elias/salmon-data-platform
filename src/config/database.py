@@ -22,7 +22,7 @@ def get_engine():
 
     database_url = (
         f"postgresql+psycopg://{db.user}:{db.password}"
-        f"@{db.host}:{db.port}/{db.name}"
+        f"@{db.host}:{db.port}/{db.name}?sslmode={db.sslmode}"
     )
 
     # -----------------------------------------------------------------

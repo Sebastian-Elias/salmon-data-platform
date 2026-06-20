@@ -40,6 +40,10 @@ class DatabaseSettings:
     # Contraseña del usuario.
     password: str
 
+    # Modo SSL para la conexión. "prefer" funciona en local,
+    # "require" es obligatorio en proveedores cloud como Neon.
+    sslmode: str = "prefer"
+
 
 # Clase principal que agrupa toda la configuración de la aplicación.
 # Si en el futuro agregamos AWS, APIs externas o logging,
@@ -117,6 +121,9 @@ def load_settings() -> Settings:
 
         # Contraseña del usuario.
         password=_require("DB_PASSWORD"),
+
+        # DB_SSLMODE es opcional. Si no está en .env, usa "prefer".
+        sslmode=os.getenv("DB_SSLMODE", "prefer"),
     )
 
     # ENV es opcional.
