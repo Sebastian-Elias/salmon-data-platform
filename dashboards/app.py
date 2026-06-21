@@ -15,7 +15,7 @@ st.set_page_config(
     page_title="Salmon Data Platform",
     page_icon="SP",
     layout="wide",
-    initial_sidebar_state="collapsed",
+    initial_sidebar_state="expanded",
 )
 
 THEME = {
@@ -47,13 +47,15 @@ st.markdown(
   .stApp {{
       color: {THEME["text"]};
       background:
-        radial-gradient(circle at 12% 0%, rgba(63, 183, 180, 0.12), transparent 30rem),
+        radial-gradient(ellipse at 8% 0%,   rgba(63, 183, 180, 0.20), transparent 28rem),
+        radial-gradient(ellipse at 92% 100%, rgba(229, 168, 75, 0.09),  transparent 36rem),
+        radial-gradient(ellipse at 55% 45%, rgba(109, 167, 255, 0.05), transparent 50rem),
         linear-gradient(180deg, #0d131a 0%, {THEME["app"]} 38%, #090d12 100%);
   }}
 
   .block-container {{
-      max-width: 1360px;
-      padding: 2.1rem 2.3rem 1.5rem;
+      max-width: 1680px;
+      padding: 1rem 1.6rem 0.5rem;
   }}
 
   header[data-testid="stHeader"] {{
@@ -65,31 +67,53 @@ st.markdown(
   }}
 
   div[data-testid="stVerticalBlock"] {{
-      gap: 0.85rem;
+      gap: 0.6rem;
   }}
 
-  .dashboard-hero {{
-      display: flex;
-      justify-content: space-between;
-      gap: 1.25rem;
-      align-items: flex-start;
-      padding: 1.3rem 1.35rem;
-      margin-bottom: 0.45rem;
-      border: 1px solid rgba(130, 216, 212, 0.22);
-      border-radius: 8px;
+  [data-testid="stSidebar"] {{
       background:
-        linear-gradient(135deg, rgba(23, 33, 44, 0.96), rgba(17, 24, 33, 0.94)),
-        linear-gradient(90deg, rgba(63, 183, 180, 0.14), rgba(229, 168, 75, 0.08));
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+        radial-gradient(ellipse at 50% 0%,   rgba(63, 183, 180, 0.18), transparent 50%),
+        radial-gradient(ellipse at 0%  100%, rgba(109, 167, 255, 0.06), transparent 60%),
+        linear-gradient(180deg, #0f1520 0%, {THEME["app"]} 50%, #090d12 100%);
+      border-right: 1px solid rgba(63, 183, 180, 0.13);
+      box-shadow:
+        4px 0 32px rgba(0, 0, 0, 0.42),
+        inset -1px 0 0 rgba(63, 183, 180, 0.07);
+  }}
+
+  section[data-testid="stSidebar"] > div:first-child {{
+      padding: 1.1rem 1.1rem 0.8rem;
+      overflow-y: hidden;
+  }}
+
+  [data-testid="stSidebarCollapseButton"],
+  [data-testid="stBaseButton-headerNoPadding"] {{
+      display: none !important;
+  }}
+
+  [data-testid="stSidebar"] .hero-title {{
+      font-size: 1.05rem;
+      line-height: 1.2;
+  }}
+
+  [data-testid="stSidebar"] .flag-norway {{
+      width: 1.55rem;
+      height: 1.55rem;
+  }}
+
+  .sidebar-divider {{
+      border: none;
+      border-top: 1px solid {THEME["border"]};
+      margin: 0.65rem 0;
   }}
 
   .hero-kicker {{
       color: {THEME["primary_2"]};
-      font-size: 0.74rem;
+      font-size: 0.68rem;
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.2rem;
   }}
 
   .flag-norway {{
@@ -125,23 +149,25 @@ st.markdown(
 
   .hero-copy {{
       color: {THEME["muted"]};
-      font-size: 0.92rem;
-      line-height: 1.55;
+      font-size: 0.76rem;
+      line-height: 1.45;
       max-width: 700px;
-      margin-top: 0.65rem;
+      margin-top: 0.4rem;
   }}
 
   .hero-meta {{
-      min-width: 220px;
-      border: 1px solid {THEME["border"]};
+      border: 1px solid rgba(63, 183, 180, 0.14);
       border-radius: 8px;
-      background: rgba(11, 15, 20, 0.44);
-      padding: 0.85rem 0.95rem;
+      background: rgba(11, 15, 20, 0.52);
+      padding: 0.6rem 0.75rem;
+      box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
   }}
 
   .meta-label {{
       color: {THEME["subtle"]};
-      font-size: 0.72rem;
+      font-size: 0.65rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -149,23 +175,23 @@ st.markdown(
 
   .meta-value {{
       color: {THEME["text"]};
-      font-size: 1rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      margin-top: 0.18rem;
+      margin-top: 0.1rem;
   }}
 
   .meta-note {{
       color: {THEME["subtle"]};
-      font-size: 0.72rem;
+      font-size: 0.65rem;
       font-weight: 600;
-      margin-top: 0.12rem;
+      margin-top: 0.08rem;
   }}
 
   .badge-row {{
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 0.9rem;
+      gap: 0.3rem;
+      margin-top: 0.5rem;
   }}
 
   .badge {{
@@ -173,8 +199,8 @@ st.markdown(
       border-radius: 999px;
       color: {THEME["muted"]};
       background: rgba(31, 43, 54, 0.64);
-      padding: 0.32rem 0.62rem;
-      font-size: 0.74rem;
+      padding: 0.18rem 0.48rem;
+      font-size: 0.68rem;
       font-weight: 700;
       white-space: nowrap;
   }}
@@ -188,23 +214,36 @@ st.markdown(
   .kpi-card {{
       position: relative;
       box-sizing: border-box;
-      height: 148px;
+      height: 112px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      border: 1px solid {THEME["border"]};
-      border-radius: 8px;
-      background: linear-gradient(180deg, {THEME["surface_2"]}, {THEME["surface"]});
-      padding: 1rem 1.05rem 0.9rem;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(63, 183, 180, 0.14);
+      border-radius: 10px;
+      background:
+        linear-gradient(150deg, {THEME["surface_2"]} 0%, {THEME["surface"]} 60%, #0d131a 100%);
+      padding: 0.75rem 1rem 0.7rem;
+      box-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.22),
+        0 8px 24px rgba(0, 0, 0, 0.38),
+        0 28px 52px rgba(0, 0, 0, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.025);
   }}
 
-  .kpi-card::before {{
+  .kpi-card::after {{
       content: "";
       position: absolute;
-      inset: 0 auto 0 0;
-      width: 3px;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 65%;
+      height: 48px;
       background: var(--accent, {THEME["primary"]});
+      opacity: 0.13;
+      filter: blur(20px);
+      border-radius: 50%;
+      pointer-events: none;
   }}
 
   .kpi-label {{
@@ -218,10 +257,10 @@ st.markdown(
 
   .kpi-value {{
       color: {THEME["text"]};
-      font-size: clamp(1.35rem, 2vw, 1.82rem);
+      font-size: clamp(1.15rem, 1.6vw, 1.5rem);
       font-weight: 800;
       line-height: 1.08;
-      margin-top: 0.55rem;
+      margin-top: 0.35rem;
       word-break: break-word;
   }}
 
@@ -260,33 +299,62 @@ st.markdown(
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-      border: 1px solid {THEME["border"]};
-      border-radius: 8px;
-      background: rgba(17, 24, 33, 0.86);
+      border: 1px solid rgba(37, 52, 68, 0.55);
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(23, 33, 44, 0.92) 0%, rgba(11, 15, 20, 0.94) 100%);
       padding: 0.85rem 1rem;
       margin-top: 0.1rem;
+      box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.22),
+        0 16px 36px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
   }}
 
-  .panel-title {{
+  [data-testid="column"]:has(#filter-panel-anchor) {{
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(63, 183, 180, 0.14), transparent 50%),
+        radial-gradient(ellipse at 50% 100%, rgba(109, 167, 255, 0.05), transparent 60%),
+        linear-gradient(180deg, #0f1520 0%, {THEME["app"]} 55%, #090d12 100%);
+      border-left: 1px solid rgba(63, 183, 180, 0.13);
+      border-radius: 10px;
+      box-shadow:
+        -6px 0 28px rgba(0, 0, 0, 0.42),
+        inset 1px 0 0 rgba(63, 183, 180, 0.07);
+      padding: 1.4rem 1rem 1.4rem !important;
+  }}
+
+  .filter-panel-title {{
       color: {THEME["text"]};
-      font-size: 0.95rem;
+      font-size: 0.82rem;
       font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 0.15rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
   }}
 
-  .panel-subtitle {{
+  .filter-section-label {{
+      color: {THEME["muted"]};
+      font-size: 0.70rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 0.6rem;
+  }}
+
+  .filter-section-hint {{
       color: {THEME["subtle"]};
-      font-size: 0.78rem;
+      font-size: 0.70rem;
       font-weight: 600;
+      line-height: 1.4;
+      margin-top: 0.18rem;
+      margin-bottom: 0.5rem;
   }}
 
   .section-title {{
       color: {THEME["text"]};
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 800;
       letter-spacing: 0.02em;
-      margin: 0.2rem 0 0.35rem;
+      margin: 0.3rem 0 0.25rem;
   }}
 
   .section-title span {{
@@ -296,9 +364,13 @@ st.markdown(
 
   div[data-testid="stDataFrame"] {{
       overflow: hidden;
-      border: 1px solid {THEME["border"]};
+      border: 1px solid rgba(63, 183, 180, 0.12);
       border-radius: 8px;
       background: {THEME["surface"]};
+      box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.26),
+        0 18px 38px rgba(0, 0, 0, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
   }}
 
   div[data-testid="stDataFrame"] div[role="grid"] {{
@@ -333,13 +405,9 @@ st.markdown(
           padding: 1.25rem 1rem 1rem;
       }}
 
-      .dashboard-hero, .control-panel {{
+      .control-panel {{
           flex-direction: column;
           align-items: stretch;
-      }}
-
-      .hero-meta {{
-          min-width: unset;
       }}
 
       .flag-norway {{
@@ -448,12 +516,29 @@ def load_data():
         return pd.read_sql(query, conn, parse_dates=["week_start"])
 
 
+@st.cache_data(ttl=3600)
+def load_source_counts():
+    engine = get_engine()
+    query = text(
+        """
+        SELECT
+            (SELECT COUNT(*) FROM salmon_prices) AS salmon_prices,
+            (SELECT COUNT(*) FROM usd_nok_rates) AS usd_nok_rates,
+            (SELECT COUNT(*) FROM exchange_rates) AS usd_clp_rates
+        """
+    )
+    with engine.connect() as conn:
+        return pd.read_sql(query, conn).iloc[0]
+
+
 df = load_data()
 
 if df.empty:
     st.error("No hay datos disponibles para mostrar el dashboard.")
     st.stop()
 
+source_counts = load_source_counts()
+total_source_rows = int(source_counts.sum())
 latest = df.iloc[-1]
 prev = df.iloc[-2] if len(df) > 1 else latest
 year = latest["week_start"].year
@@ -463,167 +548,191 @@ max_year = df[df["week_start"].dt.year == year]["price_clp"].max()
 first_week = df.iloc[0]["week_start"].strftime("%d-%m-%Y")
 last_week = latest["week_start"].strftime("%d-%m-%Y")
 
-st.markdown(
+st.sidebar.markdown(
     f"""
-<section class="dashboard-hero">
-  <div>
-    <div class="hero-kicker">Inteligencia de mercado</div>
-    <h1 class="hero-title">
-      <span class="flag-norway"></span>
-      Precio del salmón noruego en CLP
-    </h1>
-    <div class="hero-copy">
-      Seguimiento semanal del precio de exportación de salmón atlántico fresco
-      desde Noruega, expresado en pesos chilenos mediante conversión
-      NOK a USD y USD a CLP.
-    </div>
-    <div class="badge-row">
-      <span class="badge primary">Salmón Atlántico</span>
-      <span class="badge primary">Fresco refrigerado</span>
-      <span class="badge">Exportaciones Noruegas</span>
-      <span class="badge">NOK / USD / CLP</span>
-    </div>
+<div class="hero-kicker">Inteligencia de mercado</div>
+<h1 class="hero-title">
+  <span class="flag-norway"></span>
+  Precio del salmón noruego en CLP
+</h1>
+<div class="hero-copy">
+  Seguimiento semanal del precio de exportación de salmón atlántico fresco
+  desde Noruega, expresado en pesos chilenos mediante conversión
+  NOK a USD y USD a CLP.
+</div>
+<div class="badge-row">
+  <span class="badge primary">Salmón Atlántico</span>
+  <span class="badge primary">Fresco refrigerado</span>
+  <span class="badge">Exportaciones Noruegas</span>
+  <span class="badge">NOK / USD / CLP</span>
+</div>
+<hr class="sidebar-divider">
+<aside class="hero-meta">
+  <div class="meta-label">Última semana</div>
+  <div class="meta-value">{last_week}</div>
+  <div style="height:0.4rem"></div>
+  <div class="meta-label">Datos analizados</div>
+  <div class="meta-value">{format_num(total_source_rows)} datos fuente</div>
+  <div class="meta-note">
+    Precios, USD/NOK y USD/CLP · {format_num(len(df))} semanas calculadas
   </div>
-  <aside class="hero-meta">
-    <div class="meta-label">Última semana</div>
-    <div class="meta-value">{last_week}</div>
-    <div style="height:0.75rem"></div>
-    <div class="meta-label">Datos analizados</div>
-    <div class="meta-value">{format_num(len(df))} observaciones</div>
-    <div class="meta-note">Semanas con precio CLP/kg</div>
-    <div style="height:0.75rem"></div>
-    <div class="meta-label">Periodo cubierto</div>
-    <div class="meta-value">{first_week} a {last_week}</div>
-  </aside>
-</section>
+  <div style="height:0.4rem"></div>
+  <div class="meta-label">Periodo cubierto</div>
+  <div class="meta-value">{first_week} a {last_week}</div>
+</aside>
 """,
-    unsafe_allow_html=True,
-)
-
-k1, k2, k3, k4 = st.columns(4)
-k1.markdown(
-    kpi(
-        "Precio CLP/kg",
-        format_clp(latest["price_clp"]),
-        pct_change(latest["price_clp"], prev["price_clp"]),
-        "Precio convertido a moneda local",
-        THEME["primary"],
-    ),
-    unsafe_allow_html=True,
-)
-k2.markdown(
-    kpi(
-        "Precio NOK/kg",
-        f'{latest["price_nok"]:.2f} NOK',
-        pct_change(latest["price_nok"], prev["price_nok"]),
-        "Precio base de exportación",
-        THEME["blue"],
-    ),
-    unsafe_allow_html=True,
-)
-k3.markdown(
-    kpi(
-        f"Promedio {year}",
-        format_clp(avg_year),
-        None,
-        f"Rango anual {format_clp(min_year)} a {format_clp(max_year)}",
-        THEME["amber"],
-    ),
-    unsafe_allow_html=True,
-)
-k4.markdown(
-    kpi(
-        "USD/CLP",
-        format_clp(latest["valor_usd_clp"]),
-        None,
-        "Tipo de cambio utilizado",
-        THEME["green"],
-    ),
     unsafe_allow_html=True,
 )
 
 years = sorted(df["week_start"].dt.year.unique().tolist())
 
-st.markdown(
-    f"""
-<div class="control-panel">
-  <div>
-    <div class="panel-title">Periodo de análisis</div>
-    <div class="panel-subtitle">Filtra la serie histórica usada en los gráficos.</div>
-  </div>
-  <div class="panel-subtitle">Desde {years[0]} hasta {years[-1]}</div>
-</div>
-""",
-    unsafe_allow_html=True,
-)
+if "show_filters" not in st.session_state:
+    st.session_state.show_filters = False
+if "yr_range" not in st.session_state:
+    st.session_state.yr_range = (years[0], years[-1])
 
-year_range = st.select_slider(
-    "Rango de años",
-    options=years,
-    value=(years[0], years[-1]),
-)
+year_range = st.session_state.yr_range
 
 df_f = df[
     (df["week_start"].dt.year >= year_range[0])
     & (df["week_start"].dt.year <= year_range[1])
 ].copy()
 
-c_left, c_right = st.columns([3, 2])
+_, btn_col = st.columns([9, 1])
+with btn_col:
+    if st.button(
+        "✕ Filtros" if st.session_state.show_filters else "⚙ Filtros",
+        use_container_width=True,
+    ):
+        st.session_state.show_filters = not st.session_state.show_filters
 
-with c_left:
-    section_title("Precio histórico CLP/kg", "salmón atlántico fresco")
-    fig_line = px.line(
-        df_f,
-        x="week_start",
-        y="price_clp",
-        labels={"week_start": "", "price_clp": "CLP/kg"},
-        template="plotly_dark",
-        color_discrete_sequence=[THEME["primary_2"]],
-    )
-    fig_line.update_traces(
-        line_width=2.8,
-        hovertemplate="%{x|%d-%m-%Y}<br>CLP/kg: %{y:,.0f}<extra></extra>",
-    )
-    fig_line.update_yaxes(tickprefix="$", separatethousands=True)
-    st.plotly_chart(chart_layout(fig_line, 365), use_container_width=True)
+if st.session_state.show_filters:
+    main_col, filter_col = st.columns([4, 1])
+else:
+    main_col = st.container()
+    filter_col = None
 
-with c_right:
-    section_title("Promedio anual", "CLP/kg")
-    df_annual = (
-        df_f.groupby(df_f["week_start"].dt.year)["price_clp"]
-        .mean()
-        .round(0)
-        .reset_index()
-        .rename(columns={"week_start": "año", "price_clp": "avg"})
+with main_col:
+    k1, k2, k3, k4 = st.columns(4)
+    k1.markdown(
+        kpi(
+            "Precio CLP/kg",
+            format_clp(latest["price_clp"]),
+            pct_change(latest["price_clp"], prev["price_clp"]),
+            "Precio convertido a moneda local",
+            THEME["primary"],
+        ),
+        unsafe_allow_html=True,
     )
-    fig_bar = px.bar(
-        df_annual,
-        x="año",
-        y="avg",
-        labels={"año": "", "avg": "CLP/kg"},
-        template="plotly_dark",
-        color="avg",
-        color_continuous_scale=[THEME["surface_3"], THEME["amber"]],
+    k2.markdown(
+        kpi(
+            "Precio NOK/kg",
+            f'{latest["price_nok"]:.2f} NOK',
+            pct_change(latest["price_nok"], prev["price_nok"]),
+            "Precio base de exportación",
+            THEME["blue"],
+        ),
+        unsafe_allow_html=True,
     )
-    fig_bar.update_traces(
-        marker_line_width=0,
-        hovertemplate="Año %{x}<br>Promedio: %{y:,.0f}<extra></extra>",
+    k3.markdown(
+        kpi(
+            f"Promedio {year}",
+            format_clp(avg_year),
+            None,
+            f"Rango anual {format_clp(min_year)} a {format_clp(max_year)}",
+            THEME["amber"],
+        ),
+        unsafe_allow_html=True,
     )
-    fig_bar.update_layout(coloraxis_showscale=False)
-    fig_bar.update_yaxes(tickprefix="$", separatethousands=True)
-    st.plotly_chart(chart_layout(fig_bar, 365), use_container_width=True)
+    k4.markdown(
+        kpi(
+            "USD/CLP",
+            format_clp(latest["valor_usd_clp"]),
+            None,
+            "Tipo de cambio utilizado",
+            THEME["green"],
+        ),
+        unsafe_allow_html=True,
+    )
 
-section_title("Últimas 10 semanas", "precios y tipos de cambio")
-df_t = df.tail(10).sort_values("week_start", ascending=False).copy()
-df_t["Semana"] = df_t["week_start"].dt.strftime("%Y-%m-%d")
-df_t["NOK/kg"] = df_t["price_nok"].apply(lambda value: f"{value:.2f}")
-df_t["USD/NOK"] = df_t["valor_usd_nok"].apply(lambda value: f"{value:.4f}")
-df_t["USD/CLP"] = df_t["valor_usd_clp"].apply(format_clp)
-df_t["CLP/kg"] = df_t["price_clp"].apply(format_clp)
+    st.markdown('<div style="margin-top:0.9rem"></div>', unsafe_allow_html=True)
 
-st.dataframe(
-    df_t[["Semana", "NOK/kg", "USD/NOK", "USD/CLP", "CLP/kg"]],
-    use_container_width=True,
-    hide_index=True,
-    height=250,
-)
+    c_left, c_right = st.columns(2)
+
+    with c_left:
+        section_title("Precio histórico CLP/kg", "salmón atlántico fresco")
+        fig_line = px.line(
+            df_f,
+            x="week_start",
+            y="price_clp",
+            labels={"week_start": "", "price_clp": "CLP/kg"},
+            template="plotly_dark",
+            color_discrete_sequence=[THEME["primary_2"]],
+        )
+        fig_line.update_traces(
+            line_width=2.8,
+            hovertemplate="%{x|%d-%m-%Y}<br>CLP/kg: %{y:,.0f}<extra></extra>",
+        )
+        fig_line.update_yaxes(tickprefix="$", separatethousands=True)
+        st.plotly_chart(chart_layout(fig_line, 255), use_container_width=True)
+
+    with c_right:
+        section_title("Promedio anual", "CLP/kg")
+        df_annual = (
+            df_f.groupby(df_f["week_start"].dt.year)["price_clp"]
+            .mean()
+            .round(0)
+            .reset_index()
+            .rename(columns={"week_start": "año", "price_clp": "avg"})
+        )
+        fig_bar = px.bar(
+            df_annual,
+            x="año",
+            y="avg",
+            labels={"año": "", "avg": "CLP/kg"},
+            template="plotly_dark",
+            color="avg",
+            color_continuous_scale=[THEME["surface_3"], THEME["amber"]],
+        )
+        fig_bar.update_traces(
+            marker_line_width=0,
+            hovertemplate="Año %{x}<br>Promedio: %{y:,.0f}<extra></extra>",
+        )
+        fig_bar.update_layout(coloraxis_showscale=False)
+        fig_bar.update_yaxes(tickprefix="$", separatethousands=True)
+        st.plotly_chart(chart_layout(fig_bar, 255), use_container_width=True)
+
+    section_title("Últimas 10 semanas", "precios y tipos de cambio")
+    df_t = df.tail(10).sort_values("week_start", ascending=False).copy()
+    df_t["Semana"] = df_t["week_start"].dt.strftime("%Y-%m-%d")
+    df_t["NOK/kg"] = df_t["price_nok"].apply(lambda value: f"{value:.2f}")
+    df_t["USD/NOK"] = df_t["valor_usd_nok"].apply(lambda value: f"{value:.4f}")
+    df_t["USD/CLP"] = df_t["valor_usd_clp"].apply(format_clp)
+    df_t["CLP/kg"] = df_t["price_clp"].apply(format_clp)
+
+    st.dataframe(
+        df_t[["Semana", "NOK/kg", "USD/NOK", "USD/CLP", "CLP/kg"]],
+        use_container_width=True,
+        hide_index=True,
+        height=170,
+    )
+
+if filter_col is not None:
+    with filter_col:
+        st.markdown(
+            '<div id="filter-panel-anchor"></div>'
+            '<div class="filter-panel-title">Filtros</div>'
+            '<hr class="sidebar-divider">'
+            '<div class="filter-section-label">Rango de años</div>'
+            '<div class="filter-section-hint">Filtra la serie histórica usada en los gráficos.</div>',
+            unsafe_allow_html=True,
+        )
+        sel = st.select_slider(
+            "yr",
+            options=years,
+            value=st.session_state.yr_range,
+            label_visibility="collapsed",
+        )
+        if sel != st.session_state.yr_range:
+            st.session_state.yr_range = sel
+            st.rerun()
